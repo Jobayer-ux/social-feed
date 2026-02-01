@@ -1,0 +1,89 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "social-feed/main",
+  "version": "1.0.0",
+  "title": "Social Feed",
+  "category": "widgets",
+  "icon": "share",
+  "description": "Display live social media feeds dynamically.",
+  "supports": {
+    "html": false,
+    "align": [
+      "wide",
+      "full"
+    ]
+  },
+  "textdomain": "social-feed",
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css",
+  "style": "file:./style-index.css",
+  "viewScript": "file:./view.js",
+  "render": "file:./render.php",
+  "attributes": {
+    "apiKey": {
+      "type": "string",
+      "default": ""
+    },
+    "channelId": {
+      "type": "string",
+      "default": ""
+    },
+    "feedSource": {
+      "type": "string",
+      "default": "youtube"
+    },
+    "fbPageId": {
+      "type": "string",
+      "default": ""
+    },
+    "fbAccessToken": {
+      "type": "string",
+      "default": ""
+    },
+    "showSearch": {
+      "type": "boolean",
+      "default": false
+    },
+    "postCount": {
+      "type": "number",
+      "default": 6
+    },
+    "cardStyle": {
+      "type": "string",
+      "default": "classic"
+    },
+    "layout": {
+      "type": "string",
+      "default": "grid"
+    },
+    "columns": {
+      "type": "number",
+      "default": 3
+    },
+    "gap": {
+      "type": "number",
+      "default": 20
+    },
+    "imageHeight": {
+      "type": "number",
+      "default": 200
+    },
+    "showDate": {
+      "type": "boolean",
+      "default": true
+    },
+    "showDescription": {
+      "type": "boolean",
+      "default": true
+    },
+    "showButton": {
+      "type": "boolean",
+      "default": true
+    },
+    "accentColor": {
+      "type": "string",
+      "default": "#ff0000"
+    }
+  }
+}

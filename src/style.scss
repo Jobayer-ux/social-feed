@@ -1,0 +1,286 @@
+@import 'swiper/css';
+@import 'swiper/css/navigation';
+@import 'swiper/css/pagination';
+
+.wp-block-social-feed-main {
+    box-sizing: border-box;
+
+    .social-feed-container {
+        width: 100%;
+
+        // Grid Layout
+        &.layout-grid {
+            .social-feed-inner {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 20px;
+                
+            }
+        }
+
+        // List Layout
+        &.layout-list {
+            .social-feed-inner {
+                display: flex;
+                flex-direction: column;
+                /* gap set via inline style */
+            }
+
+            .social-card {
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+
+                @media (max-width: 600px) {
+                    flex-direction: column;
+                }
+
+                &__image-wrapper {
+                    flex: 0 0 250px;
+                    height: auto !important; /* Override standard height for list */
+                    aspect-ratio: 16/9;
+                    
+                    @media (max-width: 600px) {
+                        width: 100%;
+                        flex: none;
+                    }
+                }
+            }
+        }
+
+        // Slider Layout (Swiper)
+        &.layout-slider {
+            position: relative;
+            
+            .swiper {
+                width: 100%;
+                height: 100%;
+            }
+
+            .swiper-slide {
+                height: auto; // Equal height slides
+                display: flex;
+            }
+
+            .social-card {
+                width: 100%; // Fill slide
+            }
+        }
+
+        /* Masonry Layout */
+        &.layout-masonry {
+            .social-feed-inner {
+                display: block; // Masonry uses column-count which needs block
+                // Columns set via inline style
+            }
+            
+            .social-card {
+                break-inside: avoid;
+                margin-bottom: 20px; // Gap equivalent
+            }
+        }
+    }
+
+    .social-card {
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        overflow: hidden;
+        transition: transform 0.2s, box-shadow 0.2s;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        &__image-wrapper {
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+
+        &__image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block; // Remove inline-block gap
+        }
+
+        &__content {
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        &__title {
+            margin: 0 0 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            line-height: 1.4;
+            color: #333;
+            
+            a {
+                text-decoration: none;
+                color: inherit;
+                &:hover { text-decoration: underline; }
+            }
+        }
+
+        &__date {
+            font-size: 0.85em;
+            color: #888;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        &__desc {
+            font-size: 0.9em;
+            color: #555;
+            margin-bottom: 15px;
+            flex-grow: 1;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        &__btn {
+            display: inline-block;
+            padding: 8px 16px;
+            background: var(--feed-accent-color, #ff0000);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 4px;
+            text-align: center;
+            align-self: flex-start;
+            font-size: 0.9em;
+            border: none;
+            cursor: pointer;
+            
+            &:hover {
+                opacity: 0.9;
+            }
+        }
+
+        // --- STYLES ---
+
+        // Minimal Style
+        &.style-minimal {
+            border: none;
+            box-shadow: none !important;
+            background: transparent;
+            
+            .social-card__content {
+                padding: 15px 0 0 0;
+            }
+            .social-card__desc, .social-card__btn {
+                display: none;
+            }
+            .social-card__image-wrapper {
+                border-radius: 8px;
+            }
+        }
+
+        // Overlay Style
+        &.style-overlay {
+            position: relative;
+            border: none;
+
+            .social-card__image-wrapper {
+                height: 100% !important;
+                position: absolute;
+                top: 0;
+                left: 0;
+            }
+            
+            .social-card__content {
+                position: relative;
+                z-index: 2;
+                background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0));
+                margin-top: auto; // Push to bottom
+                color: #fff;
+                opacity: 0;
+                transition: opacity 0.3s;
+                justify-content: flex-end;
+            }
+            
+            .social-card__title, .social-card__date, .social-card__desc {
+                color: #fff;
+            }
+            
+            &:hover .social-card__content {
+                opacity: 1;
+            }
+        }
+    }
+}
+
+// Lightbox Styles
+.social-feed-modal {
+    display: none; 
+    position: fixed; 
+    z-index: 99999; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.9); 
+    align-items: center;
+    justify-content: center;
+
+    &-content {
+        position: relative;
+        background-color: #000;
+        margin: auto;
+        padding: 0;
+        width: 80%;
+        max-width: 900px;
+        box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2), 0 6px 20px 0 rgba(0,0,0,0.19);
+        animation-name: animatetop;
+        animation-duration: 0.4s
+    }
+
+    &-close {
+        color: #fff;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+        position: absolute;
+        top: -35px;
+        right: 0;
+        cursor: pointer;
+        
+        &:hover,
+        &:focus {
+            color: #ccc;
+            text-decoration: none;
+            cursor: pointer;
+        }
+    }
+
+    .social-feed-video-container {
+        position: relative;
+        padding-bottom: 56.25%; /* 16:9 */
+        height: 0;
+        overflow: hidden;
+
+        iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    }
+}
+
+@keyframes animatetop {
+    from {top: -300px; opacity: 0}
+    to {top: 0; opacity: 1}
+}

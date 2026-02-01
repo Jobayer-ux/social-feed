@@ -1,0 +1,21 @@
+.wp-block-social-feed-main {
+    // Editor specific overrides
+    .social-feed-container {
+        // Ensure empty state has some height
+        min-height: 50px;
+    }
+    
+    .social-feed-placeholder {
+        background: #f8f9fa;
+        border: 2px dashed #ccc;
+        border-radius: 8px;
+        padding: 40px;
+        text-align: center;
+        color: #666;
+
+        h4 {
+            margin-top: 0;
+            color: #333;
+        }
+    }
+}
